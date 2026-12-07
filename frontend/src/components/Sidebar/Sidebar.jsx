@@ -1,4 +1,3 @@
-
 import { IoAddOutline, IoSearchOutline } from "react-icons/io5";
 import NoteList from "../Notes/NoteList";
 import "../../style/global.css";

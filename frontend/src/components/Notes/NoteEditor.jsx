@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 
 import {
@@ -22,7 +21,7 @@ export default function NoteEditor({ note }) {
   }, [note]);
 
   if (!note) return null;
-  
+
   const handleSave = () => {
     // Frontend preview only
     setSaved(true);

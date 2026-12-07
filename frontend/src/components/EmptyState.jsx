@@ -1,4 +1,3 @@
-
 import { IoDocumentTextOutline } from "react-icons/io5";
 
 export default function EmptyState({ type = "editor" }) {

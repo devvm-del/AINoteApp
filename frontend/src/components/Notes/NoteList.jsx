@@ -1,4 +1,3 @@
-
 import NoteItem from "./NoteItem";
 import EmptyState from "../EmptyState";
 

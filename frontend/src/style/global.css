@@ -58,10 +58,6 @@ html {
   scrollbar-width: none;
 }
 
-/* =========================
-   APP LAYOUT
-========================= */
-
 .app-container {
   min-height: 100vh;
 }
@@ -76,7 +72,6 @@ html {
 /* =========================
    SIDEBAR
 ========================= */
-
 .sidebar {
   position: fixed;
   top: 0;
@@ -134,7 +129,6 @@ html {
 }
 
 /* NEW NOTE BUTTON */
-
 .new-note-btn {
   display: flex;
   align-items: center;
@@ -162,7 +156,6 @@ html {
 }
 
 /* SEARCH */
-
 .sidebar-search {
   display: flex;
   align-items: center;
@@ -203,7 +196,6 @@ html {
 }
 
 /* NOTES HEADING */
-
 .notes-heading {
   display: flex;
   align-items: center;
@@ -489,7 +481,7 @@ html {
 
 .note-content-input {
   width: 100%;
-  min-height: 400px;
+  min-height: 300px;
   flex: 1;
 
   background: transparent;
@@ -515,7 +507,6 @@ html {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 25px;
   padding-top: 20px;
   border-top: 1px solid #242424;
 }
