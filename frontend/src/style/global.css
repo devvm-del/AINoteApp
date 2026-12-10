@@ -1,7 +1,3 @@
-/* =========================
-   GLOBAL
-========================= */
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -345,7 +341,6 @@ html {
 /* =========================
    EDITOR
 ========================= */
-
 .editor {
   display: flex;
   flex-direction: column;
@@ -451,7 +446,6 @@ html {
 }
 
 /* TITLE INPUT */
-
 .note-title-input {
   width: 100%;
   margin-bottom: 25px;
@@ -500,7 +494,6 @@ html {
 }
 
 /* EDITOR FOOTER */
-
 .editor-footer {
   display: flex;
   flex-wrap: wrap;
@@ -527,12 +520,6 @@ html {
   border-color: #6366f1;
   color: #a5a5ff;
 }
-
-
-
-/* =========================
-   EMPTY STATES
-========================= */
 
 .empty-notes {
   display: flex;
@@ -644,7 +631,6 @@ html {
 /* =========================
    MOBILE
 ========================= */
-
 .mobile-menu {
   display: none;
 }
@@ -732,12 +718,22 @@ html {
   .editor-breadcrumb {
     font-size: 10px;
   }
+
+   .delete-modal {
+    padding: 30px 22px 24px;
+  }
+
+  .delete-modal-actions {
+    flex-direction: column-reverse;
+  }
+  .feedback-modal {
+    padding: 30px 22px;
+  }
 }
 
 /* =========================
    API STATUS / AI RESULTS
 ========================= */
-
 .error-banner {
   display: flex;
   align-items: center;
@@ -822,4 +818,317 @@ html {
 .editor-footer button:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.2s ease;
+}
+
+.delete-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 30px 28px;
+
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 18px;
+
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+  animation: slideUp 0.25s ease;
+}
+
+.delete-modal-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #2a1515;
+  color: #ef4444;
+  font-size: 29px;
+}
+
+.delete-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.delete-modal-close:hover {
+  color: white;
+}
+
+.delete-modal h2 {
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.delete-modal p {
+  margin-bottom: 28px;
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.delete-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cancel-delete-btn,
+.confirm-delete-btn {
+  flex: 1;
+  height: 45px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cancel-delete-btn {
+  background: #202020;
+  color: #aaa;
+  border: 1px solid #333;
+}
+
+.cancel-delete-btn:hover:not(:disabled) {
+  background: #292929;
+  color: white;
+}
+
+.confirm-delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background: #dc2626;
+  color: white;
+  border: 1px solid #dc2626;
+}
+
+.confirm-delete-btn:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.delete-modal button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.feedback-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+
+  animation: feedbackFade 0.2s ease;
+}
+
+.feedback-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 30px;
+
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 18px;
+
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+  animation: feedbackSlide 0.25s ease;
+}
+
+.feedback-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 23px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.feedback-close:hover {
+  color: white;
+}
+
+/* ICON */
+.feedback-icon {
+  width: 68px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  font-size: 36px;
+}
+
+.success-icon {
+  background: #14291d;
+  color: #22c55e;
+}
+
+.unavailable-icon {
+  background: #302514;
+  color: #eab308;
+}
+
+/* TEXT */
+.feedback-modal h2 {
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.feedback-modal p {
+  margin-bottom: 25px;
+  color: #999999;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* PRIMARY BUTTON */
+.feedback-primary {
+  width: 100%;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: none;
+  border-radius: 9px;
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.success-button {
+  background: #6366f1;
+  
+}
+
+.success-button:hover {
+  background: #4f46e5;
+}
+
+.unavailable-button {
+  background: #6366f1;
+}
+
+.unavailable-button:hover {
+  background: #4f46e5;
+}
+
+.loading-state {
+  min-height: 80vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  gap: 12px;
+
+  color: var(--text-secondary);
+}
+
+.loading-spinner {
+  width: 42px;
+  height: 42px;
+
+  margin-bottom: 10px;
+
+  border: 3px solid #292929;
+  border-top: 3px solid var(--accent);
+  border-radius: 50%;
+
+  animation: loadingSpin 0.8s linear infinite;
+}
+
+.loading-state h3 {
+  color: #e5e5e5;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.loading-state p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@keyframes loadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ANIMATIONS */
+@keyframes feedbackFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes feedbackSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

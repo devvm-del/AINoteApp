@@ -3,11 +3,13 @@ from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+from dotenv import load_dotenv
 
 from .ai import AIUnavailable, OLLAMA_URL, ask_ai
 from .database import Base, engine, get_db
 from .models import Note
 from .schemas import NoteCreate, NoteOut, NoteUpdate
+load_dotenv()
 
 app = FastAPI(title="AI Notes API")
 

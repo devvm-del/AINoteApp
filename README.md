@@ -119,4 +119,9 @@ npm run dev
         ├── api.js      # backend API calls
         ├── App.jsx     # app state + CRUD
         └── components/
+        
 ```
+
+
+
+python -m uvicorn app.main:app --reload

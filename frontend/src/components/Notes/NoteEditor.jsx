@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 
 import {
   IoTrashOutline,
@@ -10,10 +9,15 @@ import {
   IoCloseCircleOutline,
 } from "react-icons/io5";
 
-import * as api from "../../api";
+import DeleteModal from "../Modals/DeleteModal";
+import SuccessModal from "../Modals/SuccessModal";
+import AiUnavailableModal from "../Modals/AiUnavailableModal";
+
+import useNoteEditor from "../../hooks/useNote";
 
 function formatDate(iso) {
   if (!iso) return "";
+
   return new Date(iso).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -22,75 +26,41 @@ function formatDate(iso) {
 }
 
 export default function NoteEditor({ note, onSave, onDelete }) {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [saved, setSaved] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [deleting, setDeleting] = useState(false);
-  const [aiAction, setAiAction] = useState(null);
-  const [aiResult, setAiResult] = useState(null);
-  const [aiError, setAiError] = useState("");
 
-  useEffect(() => {
-    setTitle(note?.title || "");
-    setContent(note?.content || "");
-    setSaved(true);
-    setAiResult(null);
-    setAiError("");
-  }, [note]);
+  const {
+    title,
+    content,
+    saved,
+    saving,
+    deleting,
+    aiAction,
+    aiResult,
+    aiError,
+
+    showDeleteModal,
+    showSuccess,
+    successMessage,
+    showAiUnavailable,
+
+    setShowDeleteModal,
+    setShowSuccess,
+    setShowAiUnavailable,
+    setAiResult,
+
+    handleTitleChange,
+    handleContentChange,
+    handleSave,
+    handleDelete,
+    runAi,
+
+  } = useNoteEditor({ note, onSave, onDelete });
 
   if (!note) return null;
-
-  const handleSave = async () => {
-    if (saved || saving) return;
-    setSaving(true);
-    try {
-      await onSave(note.id, { title: title.trim() || "Untitled Note", content });
-      setSaved(true);
-    } catch (err) {
-      setAiError(err.message);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDelete = async () => {
-    if (deleting) return;
-    if (!window.confirm("Delete this note? This cannot be undone.")) return;
-    setDeleting(true);
-    try {
-      await onDelete(note.id);
-    } catch (err) {
-      setAiError(err.message);
-      setDeleting(false);
-    }
-  };
-
-  const runAi = async (action) => {
-    if (aiAction) return;
-    setAiAction(action);
-    setAiError("");
-    setAiResult(null);
-    try {
-      if (!saved) {
-        await onSave(note.id, { title: title.trim() || "Untitled Note", content });
-        setSaved(true);
-      }
-      const data =
-        action === "summarize"
-          ? await api.summarizeNote(note.id)
-          : await api.suggestTitle(note.id);
-      setAiResult(data.result);
-    } catch (err) {
-      setAiError(err.message);
-    } finally {
-      setAiAction(null);
-    }
-  };
 
   return (
     <section className="editor">
 
+      {/* HEADER */}
       <header className="editor-header">
 
         <div className="editor-breadcrumb">
@@ -105,7 +75,7 @@ export default function NoteEditor({ note, onSave, onDelete }) {
           <button
             className="icon-btn delete-btn"
             title="Delete"
-            onClick={handleDelete}
+            onClick={() => setShowDeleteModal(true)}
             disabled={deleting}
           >
             <IoTrashOutline />
@@ -124,89 +94,118 @@ export default function NoteEditor({ note, onSave, onDelete }) {
             ) : (
               <>
                 <IoSaveOutline />
-                {saving ? "Saving…" : "Save Note"}
+                {saving ? "Saving..." : "Save Note"}
               </>
             )}
           </button>
 
         </div>
-
       </header>
 
+      {/* EDITOR CONTENT */}
       <div className="editor-content">
 
         <div className="editor-meta">
+
           <span className="editor-date">
             <IoTimeOutline />
             {formatDate(note.created_at)}
           </span>
-          {note.updated_at && note.updated_at !== note.created_at && (
-            <span className="editor-date">
-              (edited {formatDate(note.updated_at)})
-            </span>
-          )}
+
+          {note.updated_at &&
+            note.updated_at !== note.created_at && (
+              <span className="editor-date">
+                (edited {formatDate(note.updated_at)})
+              </span>
+            )}
+
         </div>
 
+        {/* TITLE */}
         <input
           className="note-title-input"
           type="text"
           placeholder="Untitled Note"
           value={title}
-          onChange={(e) => {
-            setTitle(e.target.value);
-            setSaved(false);
-          }}
+          onChange={(e) => handleTitleChange(e.target.value)}
         />
 
         <div className="editor-divider"></div>
 
+        {/* CONTENT */}
         <textarea
           className="note-content-input"
           placeholder="Start writing your thoughts..."
           value={content}
-          onChange={(e) => {
-            setContent(e.target.value);
-            setSaved(false);
-          }}
+          onChange={(e) => handleContentChange(e.target.value)}
         />
 
+        {/* AI RESULT */}
         {aiResult && (
           <div className="ai-result">
+
             <div className="ai-result-header">
               <IoSparklesOutline />
               <span>AI Result</span>
-              <button title="Dismiss" onClick={() => setAiResult(null)}>
+
+              <button
+                title="Dismiss"
+                onClick={() => setAiResult(null)}
+              >
                 <IoCloseCircleOutline />
               </button>
             </div>
-            <p>{aiResult}</p>
-          </div>
-        )}
 
-        {aiError && (
-          <div className="ai-error" role="alert">
-            {aiError}
+            <p>{aiResult}</p>
           </div>
         )}
 
       </div>
 
+      {/* FOOTER / AI ACTIONS */}
       <footer className="editor-footer">
+
         <button
           onClick={() => runAi("summarize")}
           disabled={aiAction !== null}
         >
           <IoSparklesOutline />
-          {aiAction === "summarize" ? "Summarizing…" : "Summarize Note"}
+          {aiAction === "summarize"
+            ? "Summarizing..."
+            : "Summarize Note"}
         </button>
+
         <button
           onClick={() => runAi("title")}
           disabled={aiAction !== null}
         >
           <IoSparklesOutline />
-          {aiAction === "title" ? "Suggesting…" : "Suggest Title"}
+          {aiAction === "title"
+            ? "Suggesting..."
+            : "Suggest Title"}
         </button>
+
       </footer>
+
+      {/* MODALS */}
+      <DeleteModal
+        isOpen={showDeleteModal}
+        onCancel={() => setShowDeleteModal(false)}
+        onConfirm={handleDelete}
+        loading={deleting}
+      />
+
+      <SuccessModal
+        isOpen={showSuccess}
+        onClose={() => setShowSuccess(false)}
+        title="Note Saved"
+        message={successMessage}
+      />
+
+      <AiUnavailableModal
+        isOpen={showAiUnavailable}
+        onClose={() => setShowAiUnavailable(false)}
+      />
 
     </section>
   );

@@ -9,6 +9,7 @@ import * as api from "./api";
 import "./style/global.css";
 
 function App() {
+
   const [notes, setNotes] = useState([]);
   const [activeNoteId, setActiveNoteId] = useState(null);
   const [search, setSearch] = useState("");
@@ -92,7 +93,11 @@ function App() {
         )}
 
         {loading ? (
-          <div className="loading-state">Loading notes…</div>
+          <div className="loading-state">
+            <div className="loading-spinner"></div>
+            <h3>Loading your notes</h3>
+            <p>Please wait while we prepare your workspace...</p>
+          </div>
         ) : activeNote ? (
           <NoteEditor
             key={activeNote.id}

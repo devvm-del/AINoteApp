@@ -40,13 +40,19 @@ export function updateNote(id, data) {
 }
 
 export function deleteNote(id) {
-  return request(`/api/notes/${id}`, { method: "DELETE" });
+  return request(`/api/notes/${id}`, {
+    method: "DELETE" 
+  });
 }
 
 export function summarizeNote(id) {
-  return request(`/api/notes/${id}/summarize`, { method: "POST" });
+  return request(`/api/notes/${id}/summarize`, { 
+    method: "POST" 
+  });
 }
 
 export function suggestTitle(id) {
-  return request(`/api/notes/${id}/title`, { method: "POST" });
+  return request(`/api/notes/${id}/title`, { 
+    method: "POST" 
+  });
 }
