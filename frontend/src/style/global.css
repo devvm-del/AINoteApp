@@ -733,3 +733,93 @@ html {
     font-size: 10px;
   }
 }
+
+/* =========================
+   API STATUS / AI RESULTS
+========================= */
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: #2a1515;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.error-banner button {
+  background: none;
+  border: none;
+  color: #fca5a5;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.ai-result {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #17172b;
+  border: 1px solid #3f3f6a;
+  border-radius: 10px;
+}
+
+.ai-result-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #a5a5ff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ai-result-header button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ai-result-header button:hover {
+  color: var(--text-primary);
+}
+
+.ai-result p {
+  color: #d4d4d4;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.ai-error {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #2a1515;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.editor-footer button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

@@ -1,0 +1,18 @@
+# Environment
+.env
+
+# Activity docs
+*.docx
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Logs / editors
+*.log
+.vscode/
+.idea/

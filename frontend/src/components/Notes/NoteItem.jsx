@@ -15,7 +15,13 @@ export default function NoteItem({ note, active, onClick }) {
 
         <p>{note.content}</p>
 
-        <small>{note.date}</small>
+        <small>
+          {new Date(note.created_at).toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          })}
+        </small>
       </div>
     </div>
   );

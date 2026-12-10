@@ -1,42 +1,71 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Sidebar from "./components/Sidebar/Sidebar";
 import NoteEditor from "./components/Notes/NoteEditor";
 import EmptyState from "./components/EmptyState";
 
-import { dummyNotes } from "./data/dummyNotes";
+import * as api from "./api";
 
 import "./style/global.css";
 
 function App() {
-  const [notes, setNotes] = useState(dummyNotes);
-  const [activeNote, setActiveNote] = useState(dummyNotes[0]);
+  const [notes, setNotes] = useState([]);
+  const [activeNoteId, setActiveNoteId] = useState(null);
   const [search, setSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // Filter notes for the sidebar
+  const activeNote = notes.find((note) => note.id === activeNoteId) || null;
+
   const filteredNotes = notes.filter((note) =>
     note.title.toLowerCase().includes(search.toLowerCase())
   );
 
-  // Create a temporary frontend note
-  const handleNewNote = () => {
-    const newNote = {
-      id: Date.now(),
-      title: "Untitled Note",
-      content: "",
-      date: new Date().toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      }),
-      category: "Personal",
-    };
+  useEffect(() => {
+    api
+      .listNotes()
+      .then((data) => {
+        setNotes(data);
+        if (data.length > 0) setActiveNoteId(data[0].id);
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
 
-    setNotes((prev) => [newNote, ...prev]);
-    setActiveNote(newNote);
-    setSearch("");
+  const handleNewNote = async () => {
+    setError("");
+    try {
+      const note = await api.createNote({ title: "Untitled Note", content: "" });
+      setNotes((prev) => [note, ...prev]);
+      setActiveNoteId(note.id);
+      setSearch("");
+      setMobileOpen(false);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleSelectNote = (note) => {
+    setActiveNoteId(note.id);
     setMobileOpen(false);
+  };
+
+  const handleSave = async (id, data) => {
+    const updated = await api.updateNote(id, data);
+    setNotes((prev) => prev.map((n) => (n.id === id ? updated : n)));
+    return updated;
+  };
+
+  const handleDelete = async (id) => {
+    await api.deleteNote(id);
+    setNotes((prev) => {
+      const next = prev.filter((n) => n.id !== id);
+      if (activeNoteId === id) {
+        setActiveNoteId(next.length > 0 ? next[0].id : null);
+      }
+      return next;
+    });
   };
 
   return (
@@ -45,10 +74,7 @@ function App() {
       <Sidebar
         notes={filteredNotes}
         activeNote={activeNote}
-        onSelectNote={(note) => {
-          setActiveNote(note);
-          setMobileOpen(false);
-        }}
+        onSelectNote={handleSelectNote}
         onNewNote={handleNewNote}
         search={search}
         setSearch={setSearch}
@@ -58,8 +84,22 @@ function App() {
 
       <main className="main-content">
 
-        {activeNote ? (
-          <NoteEditor note={activeNote} />
+        {error && (
+          <div className="error-banner" role="alert">
+            {error}
+            <button onClick={() => setError("")}>×</button>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="loading-state">Loading notes…</div>
+        ) : activeNote ? (
+          <NoteEditor
+            key={activeNote.id}
+            note={activeNote}
+            onSave={handleSave}
+            onDelete={handleDelete}
+          />
         ) : (
           <EmptyState />
         )}
